@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNIX6 Vanguard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game" aria-label="UNIX6 Vanguard 3D hero shooter"></canvas>
+
+      <section id="heroSelect" class="panel">
+        <div>
+          <p class="eyebrow">UNIX6 Vanguard · Single Player PvE</p>
+          <h1>영웅을 선택하세요</h1>
+        </div>
+        <div class="heroGrid">
+          <button class="heroCard active" data-hero="kernel">
+            <span class="role damage">Damage</span>
+            <strong>Kernel</strong>
+            <small>고속 히트스캔, 대시, 펄스 폭탄, 오버클럭</small>
+          </button>
+          <button class="heroCard" data-hero="aegis">
+            <span class="role tank">Tank</span>
+            <strong>Aegis</strong>
+            <small>중장갑 산탄, 전방 방벽, 지면 강타, 요새화</small>
+          </button>
+          <button class="heroCard" data-hero="pulse">
+            <span class="role support">Support</span>
+            <strong>Pulse</strong>
+            <small>치유 빔, 회복장, 속도 증폭, 팀 궁극기</small>
+          </button>
+        </div>
+        <button id="start" type="button">전장 진입</button>
+      </section>
+
+      <section id="hud" aria-hidden="true">
+        <div class="topbar">
+          <div class="team ally">
+            <span>PLAYER</span>
+            <strong id="allyScore">0%</strong>
+          </div>
+          <div class="objective">
+            <span id="modeText">A 지점 점령</span>
+            <div class="progress"><i id="objectiveFill"></i></div>
+            <small id="payloadText">화물 잠김</small>
+          </div>
+          <div class="team enemy">
+            <strong id="enemyScore">0%</strong>
+            <span>AI NULL</span>
+          </div>
+        </div>
+
+        <div class="reticle"><span></span></div>
+
+        <div class="heroPanel">
+          <div id="portrait" class="portrait">K</div>
+          <div class="vitals">
+            <div class="heroLine">
+              <strong id="heroName">Kernel</strong>
+              <span id="roleName">Damage</span>
+            </div>
+            <div class="health"><i id="hpFill"></i></div>
+            <div class="small">
+              <span id="hpText">200 / 200</span>
+              <span id="ammoText">30 / 30</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="abilities">
+          <button id="skill1"><span>Shift</span><b>Dash</b><i></i></button>
+          <button id="skill2"><span>E</span><b>Pulse</b><i></i></button>
+          <button id="ultimate"><span>Q</span><b>Ultimate</b><i></i></button>
+        </div>
+
+        <div id="feed" class="feed"></div>
+        <div id="hint" class="hint">싱글플레이 · 적은 AI · WASD 이동 · 마우스 조준 · 클릭 사격 · 우클릭 보조 · R 재장전 · Shift/E/Q 스킬 · 1/2/3 영웅 변경</div>
+      </section>
+    </main>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

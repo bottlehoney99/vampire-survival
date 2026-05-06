@@ -1,0 +1,8 @@
+"3"개의 인수가 있는 "Write"을(를) 호출하는 동안 예외가 발생했습니다. "전송 연결 현재 연결은 사용자의 호스트 시스템의 소
+프트웨어의 의해 중단되었습니다에 데이터를 쓸 수 없습니다."
+위치 C:\Users\User\Documents\New project\server.ps1:40 문자:5
++     $stream.Write($body, 0, $body.Length)
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : IOException
+ 

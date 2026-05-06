@@ -1,0 +1,493 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: #07090d;
+  color: #f7fbff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background:
+    linear-gradient(rgba(7, 9, 13, 0.78), rgba(7, 9, 13, 0.84)),
+    url("assets/ai-texture-atlas.png") center / cover fixed,
+    #07090d;
+}
+
+button {
+  font: inherit;
+}
+
+#app,
+#game,
+#hud {
+  position: absolute;
+  inset: 0;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
+#hud {
+  pointer-events: none;
+  user-select: none;
+}
+
+.panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 20;
+  display: grid;
+  gap: 18px;
+  width: min(760px, calc(100vw - 28px));
+  transform: translate(-50%, -50%);
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(rgba(8, 12, 18, 0.86), rgba(8, 12, 18, 0.9)),
+    url("assets/ai-texture-atlas.png") center / cover;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+  pointer-events: auto;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #42e8dc;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.heroCard,
+#start,
+.abilities button {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f7fbff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.heroCard {
+  display: grid;
+  gap: 9px;
+  min-height: 170px;
+  padding: 16px;
+  text-align: left;
+}
+
+.heroCard.active,
+.heroCard:hover,
+#start:hover {
+  border-color: rgba(66, 232, 220, 0.88);
+  box-shadow: inset 0 0 0 1px rgba(66, 232, 220, 0.28), 0 0 28px rgba(66, 232, 220, 0.16);
+}
+
+.heroCard strong {
+  font-size: 25px;
+}
+
+.heroCard small {
+  color: #c6d2dd;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.role {
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.damage {
+  background: rgba(255, 181, 64, 0.2);
+  color: #ffd273;
+}
+
+.tank {
+  background: rgba(114, 179, 255, 0.18);
+  color: #9bc8ff;
+}
+
+.support {
+  background: rgba(73, 236, 145, 0.18);
+  color: #91f2b8;
+}
+
+#start {
+  width: 190px;
+  height: 52px;
+  justify-self: end;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.panel.hidden {
+  display: none;
+}
+
+.topbar {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  display: grid;
+  grid-template-columns: minmax(94px, 1fr) minmax(260px, 380px) minmax(94px, 1fr);
+  gap: 10px;
+  width: min(860px, calc(100vw - 24px));
+  transform: translateX(-50%);
+  align-items: center;
+}
+
+.team,
+.objective {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(8, 12, 18, 0.72);
+  backdrop-filter: blur(12px);
+}
+
+.team {
+  display: flex;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.team strong {
+  font-size: 25px;
+}
+
+.ally strong {
+  color: #42e8dc;
+}
+
+.enemy strong {
+  color: #ffbd5b;
+}
+
+.objective {
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  min-height: 66px;
+  padding: 8px 16px;
+  text-align: center;
+}
+
+.objective span {
+  font-weight: 900;
+}
+
+.objective small {
+  color: #c7d2dc;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.progress,
+.health {
+  overflow: hidden;
+  height: 9px;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.progress i,
+.health i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #42e8dc, #ffe06a);
+  transition: width 120ms linear;
+}
+
+.reticle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+}
+
+.reticle::before,
+.reticle::after,
+.reticle span::before,
+.reticle span::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 10px rgba(66, 232, 220, 0.75);
+}
+
+.reticle::before,
+.reticle::after {
+  left: 23px;
+  width: 2px;
+  height: 12px;
+}
+
+.reticle::before {
+  top: 0;
+}
+
+.reticle::after {
+  bottom: 0;
+}
+
+.reticle span::before,
+.reticle span::after {
+  top: 23px;
+  width: 12px;
+  height: 2px;
+}
+
+.reticle span::before {
+  left: 0;
+}
+
+.reticle span::after {
+  right: 0;
+}
+
+.heroPanel {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  display: grid;
+  grid-template-columns: 74px minmax(210px, 280px);
+  gap: 12px;
+  align-items: center;
+}
+
+.portrait {
+  display: grid;
+  width: 74px;
+  height: 74px;
+  place-items: center;
+  border: 2px solid rgba(66, 232, 220, 0.8);
+  background:
+    linear-gradient(rgba(8, 12, 18, 0.55), rgba(8, 12, 18, 0.72)),
+    url("assets/ai-texture-atlas.png") center / cover;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.heroLine {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.heroLine strong {
+  font-size: 23px;
+}
+
+.heroLine span,
+.small {
+  color: #cbd7e2;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.small {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.health {
+  height: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.abilities {
+  position: absolute;
+  right: 22px;
+  bottom: 24px;
+  display: flex;
+  gap: 10px;
+}
+
+.abilities button {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  width: 118px;
+  height: 66px;
+  padding: 8px;
+  pointer-events: auto;
+  text-align: left;
+  backdrop-filter: blur(12px);
+}
+
+.abilities span {
+  color: #ffe06a;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.abilities b {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  line-height: 1.12;
+}
+
+.abilities i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 0%;
+  background: rgba(255, 255, 255, 0.23);
+}
+
+.abilities button.ready {
+  border-color: rgba(66, 232, 220, 0.82);
+}
+
+.feed {
+  position: absolute;
+  top: 98px;
+  right: 18px;
+  display: grid;
+  gap: 6px;
+  width: min(330px, calc(100vw - 36px));
+  justify-items: end;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.feed p {
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(8, 12, 18, 0.68);
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 108px;
+  width: min(760px, calc(100vw - 24px));
+  transform: translateX(-50%);
+  color: rgba(247, 251, 255, 0.78);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 2px 12px #000;
+}
+
+@media (max-width: 760px) {
+  .panel {
+    top: 48%;
+    padding: 16px;
+  }
+
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroCard {
+    min-height: 112px;
+  }
+
+  #start {
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .topbar {
+    top: 8px;
+    grid-template-columns: 74px 1fr 74px;
+    gap: 6px;
+  }
+
+  .team {
+    height: 50px;
+    gap: 4px;
+    font-size: 10px;
+  }
+
+  .team strong {
+    font-size: 17px;
+  }
+
+  .objective {
+    min-height: 58px;
+    padding: 6px 8px;
+  }
+
+  .heroPanel {
+    left: 10px;
+    bottom: 10px;
+    grid-template-columns: 56px 156px;
+  }
+
+  .portrait {
+    width: 56px;
+    height: 56px;
+    font-size: 21px;
+  }
+
+  .heroLine strong {
+    font-size: 17px;
+  }
+
+  .abilities {
+    right: 8px;
+    bottom: 10px;
+    gap: 6px;
+  }
+
+  .abilities button {
+    width: 76px;
+    height: 58px;
+    padding: 6px;
+  }
+
+  .abilities b {
+    font-size: 11px;
+  }
+
+  .hint {
+    bottom: 82px;
+    font-size: 11px;
+  }
+}
