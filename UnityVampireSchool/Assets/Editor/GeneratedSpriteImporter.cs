@@ -16,7 +16,8 @@ public sealed class GeneratedSpriteImporter : AssetPostprocessor
         importer.mipmapEnabled = false;
         importer.filterMode = FilterMode.Bilinear;
         importer.textureCompression = TextureImporterCompression.Uncompressed;
-        importer.spritePixelsPerUnit = normalizedPath.Contains("school_background") ? 100f : 512f;
+        bool isBoardBackground = normalizedPath.Contains("school_background") || normalizedPath.Contains("battle_board");
+        importer.spritePixelsPerUnit = isBoardBackground ? 100f : 512f;
     }
 }
 #endif

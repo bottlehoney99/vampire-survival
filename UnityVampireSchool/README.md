@@ -1,6 +1,6 @@
-# Vampire School Survivor
+# Arcane Single Duel
 
-Unity 2D top-down survivor game prototype.
+Unity 2D single-player card battler prototype against an AI opponent.
 
 ## Run
 
@@ -10,27 +10,25 @@ Unity 2D top-down survivor game prototype.
 
 ## Controls
 
-- Move: WASD or arrow keys
-- Pick a skill upgrade when the level-up panel appears.
-- Restart after game over: `R`
+- Click a card in your hand to play it.
+- Use mana efficiently, then press `END TURN`.
+- The AI draws, evaluates its hand, and plays cards automatically.
+- Press `RESTART` on the result screen to play again.
 
 ## Generated Image Assets
 
-All game art under `Assets/Resources/Sprites` was generated for this project and applied at runtime:
+The newest card-battle art under `Assets/Resources/Sprites` was generated for this project and applied at runtime:
 
-- `school_background.png`
-- `player.png`
-- `zombie.png`
-- `skill_chalk.png`
-- `skill_notebook.png`
-- `skill_tray.png`
-- `skill_bell.png`
+- `battle_board.png`
+- `card_art_atlas.png`
 
-The chroma-key source files and the original 2x2 skill icon sheet are kept under `Assets/ArtSources`.
+`card_art_atlas.png` is sliced in code into six spell card illustrations:
 
-The four available skills are:
+- Star Blade
+- Crimson Ward
+- Moon Bloom
+- Storm Raven
+- Ember Dragon
+- Crystal Eclipse
 
-- Chalk Orbit
-- Notebook Storm
-- Tray Guard
-- Bell Wave
+Older survivor prototype art remains in the project for reference, but the runtime entry point is now `Assets/Scripts/ArcaneCardBattleGame.cs`.
